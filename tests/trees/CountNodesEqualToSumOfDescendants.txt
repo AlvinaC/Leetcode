@@ -1,0 +1,27 @@
+# example 1
+[10,3,4,2,1]
+2
+
+# example 2
+[2,3,null,2,null]
+0
+
+# example 3: single node with value 0
+[0]
+1
+
+# root equals sum of its two leaf children
+[5,2,3]
+1
+
+# all zeros: every node qualifies
+[0,0,0]
+3
+
+# only the leaf matches, root does not
+[1,null,0]
+1
+
+# only the inner node matches
+[7,3,4,1,2]
+1
