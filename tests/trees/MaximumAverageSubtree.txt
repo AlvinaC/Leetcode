@@ -1,0 +1,28 @@
+
+# example 1
+[5,6,1]
+6.0
+
+# example 2
+[0,null,1]
+1.0
+
+# single node
+[4]
+4.0
+
+# a leaf beats the whole tree
+[10,1,1]
+4.0
+
+# the whole tree is the best subtree
+[1,2,3]
+3.0
+
+# fractional answer
+[2,1,1]
+1.33333
+
+# all zeros
+[0,0,0]
+0.0

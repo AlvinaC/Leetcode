@@ -34,7 +34,12 @@ public class TestRunner {
             Object exp = parse(c.get(pt.length), rt == void.class ? pt[0] : rt,
                     rt == void.class ? gt[0] : m.getGenericReturnType());
 
-            boolean ok = Objects.deepEquals(show(got), show(exp));
+            //boolean ok = Objects.deepEquals(show(got), show(exp));
+            //This accepts a difference under 1e-5, the same tolerance LeetCode uses.
+            // Without it, 1.33333 in the test file would never match 1.3333333...
+            boolean ok = (got instanceof Double && exp instanceof Double)
+                    ? Math.abs((Double) got - (Double) exp) < 1e-5
+                    : Objects.deepEquals(show(got), show(exp));
             if (ok) pass++;
             System.out.printf("%s case %d%s%n", ok ? "PASS" : "FAIL", total,
                     ok ? "" : "\n   got:      " + show(got) + "\n   expected: " + show(exp));
