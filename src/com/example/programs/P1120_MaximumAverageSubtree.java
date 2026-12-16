@@ -2,15 +2,25 @@ package com.example.programs;
 
 
 /**
- * 1120. Maximum Average Subtree (Medium)
- * https://leetcode.com/problems/maximum-average-subtree/
- * <p>
- * Return the maximum average value over all subtrees of the tree.
- * A subtree of a node is that node plus all its descendants.
- * Answers within 1e-5 of the true value are accepted.
- * <p>
- * Approach: dfs
- * Time: O(N)   Space: O(N)
+ Given the root of a binary tree, return the maximum average value of a subtree of that tree.
+ Answers within \(10^{-5}\) of the actual answer will be accepted.
+ • A subtree of a tree is any node of that tree plus all its descendants.
+ • The average value of a tree is the sum of its values, divided by the number of nodes in that tree.
+
+ Examples
+
+ • Example 1: root = → Output: 6.00000
+ • Subtree rooted at 5: (5 + 6 + 1) / 3 = 4.0
+ • Subtree rooted at 6: 6 / 1 = 6.0
+ • Subtree rooted at 1: 1 / 1 = 1.0
+ • The maximum average is 6.00000.
+ • Example 2: root = [0, null, 1] → Output: 1.00000
+ • Subtree rooted at 0: (0 + 1) / 2 = 0.5
+ • Subtree rooted at 1: 1 / 1 = 1.0
+
+ Constraints
+
+ • The number of nodes in the tree is in the range [1, 10⁴], and 0 <= Node.val <= 10⁵.
  */
 public class P1120_MaximumAverageSubtree {
 

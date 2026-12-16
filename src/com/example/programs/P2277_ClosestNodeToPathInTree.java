@@ -3,7 +3,26 @@ package com.example.programs;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+/*
+You are given an undirected tree with n nodes labeled 0 to n - 1 and an array of edges.
+ You receive an array of query elements, where each query specifies a start node, an end node,
+ and a target node. For each query, you must find the node along the simple path between start
+ and end that minimizes the distance to the target node and return an array of these answers.
 
+Examples
+
+• Example 1: For n = 7, edges = [[0,1],[0,2],[0,3],[1,4],[2,5],[2,6]], and queries [[5,3,4],[5,3,6]],
+the output is [0, 2]. Along the path 5 -> 2 -> 0 -> 3, node 0 is closest to node 4, and node 2 is
+closest to node 6.
+• Example 2: For n = 3, edges = [[0,1],[1,2]], and query [[0,1,2]], the output is [1] because
+ node 1 is on the path 0 -> 1 and has a distance of 1 to node 2.
+
+Constraints
+
+• 1 ≤ n ≤ 1000, edges.length == n - 1, and 1 ≤ query.length ≤ 1000
+• Node labels and query endpoints fall within 0 to n - 1, forming a valid tree.
+
+ */
 public class P2277_ClosestNodeToPathInTree {
     public int[] closestNode(int n, int[][] edges, int[][] query) {
         HashMap<Integer, List<Integer>> map = new HashMap<>();
