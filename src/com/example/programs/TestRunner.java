@@ -6,6 +6,7 @@ import java.util.*;
 import java.util.stream.*;
 
 public class TestRunner {
+    public static boolean sortInner = false;
 
     public static void run(Class<?> cls, String file) throws Exception {
         Method m = Arrays.stream(cls.getDeclaredMethods())
@@ -100,6 +101,16 @@ public class TestRunner {
         if (o instanceof TreeNode || o == null) return TreeUtils.serialize((TreeNode) o);
         if (o instanceof int[]) return Arrays.toString((int[]) o);
         if (o instanceof int[][]) return Arrays.deepToString((int[][]) o);
+        if (sortInner && o instanceof List) {
+            List<List<Integer>> copy = new ArrayList<>();
+            for (Object x : (List<?>) o) {
+                @SuppressWarnings("unchecked")
+                List<Integer> inner = new ArrayList<>((List<Integer>) x);
+                Collections.sort(inner);
+                copy.add(inner);
+            }
+            return copy.toString();
+        }
         return String.valueOf(o);
     }
 }
