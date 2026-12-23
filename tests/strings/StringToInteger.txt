@@ -1,0 +1,87 @@
+# example 1
+"42"
+42
+
+# example 2: leading spaces, sign, leading zero
+"   -042"
+-42
+
+# example 3: stops at the first non-digit
+"1337c0d3"
+1337
+
+# example 4: sign after a digit is ignored
+"0-1"
+0
+
+# example 5: letters before digits
+"words and 987"
+0
+
+# empty string
+""
+0
+
+# only spaces
+"   "
+0
+
+# plus sign
+"+1"
+1
+
+# sign only, minus
+"-"
+0
+
+# sign only, plus
+"+"
+0
+
+# two signs
+"+-12"
+0
+
+# leading zeros before another sign
+"00000-42a1234"
+0
+
+# space after leading zero ends the number
+"  +0 123"
+0
+
+# decimal point stops the scan
+"3.14159"
+3
+
+# digits followed by words
+"4193 with words"
+4193
+
+# spaces, plus sign and leading zeros
+"   +0042"
+42
+
+# overflow, negative
+"-91283472332"
+-2147483648
+
+# overflow, positive
+"91283472332"
+2147483647
+
+# exactly the maximum
+"2147483647"
+2147483647
+
+# one above the maximum
+"2147483648"
+2147483647
+
+# exactly the minimum
+"-2147483648"
+-2147483648
+
+# one below the minimum
+"-2147483649"
+-2147483648

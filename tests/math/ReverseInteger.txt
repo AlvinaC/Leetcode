@@ -1,0 +1,67 @@
+# example 1
+123
+321
+
+# example 2
+-123
+-321
+
+# example 3: trailing zero
+120
+21
+
+# zero
+0
+0
+
+# single digit
+7
+7
+
+# trailing zero, small
+10
+1
+
+# negative with trailing zero
+-10
+-1
+
+# several trailing zeros
+901000
+109
+
+# negative with several trailing zeros
+-901000
+-109
+
+# reversed value overflows, positive
+1534236469
+0
+
+# largest int overflows when reversed
+2147483647
+0
+
+# smallest int overflows when reversed
+-2147483648
+0
+
+# largest value that still fits after reversing
+1463847412
+2147483641
+
+# negative counterpart of the largest value that fits
+-1463847412
+-2147483641
+
+# overflows by a small amount
+1563847412
+0
+
+# negative overflow by a small amount
+-1563847412
+0
+
+# overflow by a leading digit
+1000000003
+0

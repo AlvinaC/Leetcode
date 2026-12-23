@@ -1,0 +1,49 @@
+# example 1
+[2,7,11,15]
+9
+[0,1]
+
+# example 2
+[3,2,4]
+6
+[1,2]
+
+# example 3: two equal values
+[3,3]
+6
+[0,1]
+
+# two elements
+[1,2]
+3
+[0,1]
+
+# all negative values
+[-1,-2,-3,-4,-5]
+-8
+[2,4]
+
+# zeros, target zero
+[0,4,3,0]
+0
+[0,3]
+
+# duplicate values, pair of duplicates
+[1,5,5,11]
+10
+[1,2]
+
+# match at the very end
+[1,2,3,4,5,6]
+11
+[4,5]
+
+# extreme values cancelling out
+[1000000000,3,-1000000000]
+0
+[0,2]
+
+# match at the start and end
+[5,75,25]
+100
+[1,2]

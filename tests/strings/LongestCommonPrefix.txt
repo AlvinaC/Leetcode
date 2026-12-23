@@ -1,0 +1,59 @@
+# example 1
+["flower","flow","flight"]
+"fl"
+
+# example 2
+["dog","racecar","car"]
+""
+
+# single string
+["a"]
+"a"
+
+# single empty string
+[""]
+""
+
+# empty string among others
+["","b"]
+""
+
+# second string is a prefix of the first
+["ab","a"]
+"a"
+
+# first string is a prefix of the second
+["a","ab"]
+"a"
+
+# identical strings
+["abc","abc","abc"]
+"abc"
+
+# differ only in the last character
+["abcd","abce","abcf"]
+"abc"
+
+# one-character prefix
+["cir","car"]
+"c"
+
+# first string has an extra leading part
+["reflower","flow","flight"]
+""
+
+# shortest string limits the prefix
+["prefix","pre","prefab"]
+"pre"
+
+# two short identical strings
+["aa","aa"]
+"aa"
+
+# shared prefix, different second characters
+["ab","ac","ad"]
+"a"
+
+# longer first string, shorter last
+["abca","abc"]
+"abc"
