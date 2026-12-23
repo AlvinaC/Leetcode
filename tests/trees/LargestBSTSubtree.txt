@@ -1,0 +1,63 @@
+# example 1
+[10,5,15,1,8,null,7]
+3
+
+# example 2
+[4,2,7,2,3,5,null,2,null,null,null,null,null,1]
+2
+
+# single node
+[1]
+1
+
+# root with two children, valid
+[2,1,3]
+3
+
+# root with two children, left larger than root
+[2,3,1]
+1
+
+# whole tree is a BST, perfect
+[4,2,6,1,3,5,7]
+7
+
+# valid left chain
+[5,4,null,3,null,2]
+4
+
+# valid right chain
+[1,null,2,null,3]
+3
+
+# equal values
+[2,2,2]
+1
+
+# negative values
+[-2,-3,-1]
+3
+
+# deeper tree, whole tree is a BST
+[10,5,15,1,8,12,20,null,null,6]
+8
+
+# a descendant breaks the root's range
+[5,4,6,null,null,3,7]
+3
+
+# deep descendant breaks the root, left subtree is the largest BST
+[10,5,15,1,8,12,20,null,null,null,11]
+4
+
+# root and its left child are invalid, right subtree is the largest BST
+[20,30,50,null,null,40,60,35,45]
+5
+
+# small tree, whole tree is a BST
+[3,2,4,1]
+4
+
+# every subtree larger than a leaf is invalid
+[3,2,4,null,null,null,1]
+1
