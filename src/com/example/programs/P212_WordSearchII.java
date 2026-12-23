@@ -11,13 +11,13 @@ import java.util.List;
 
 //https://leetcode.com/explore/challenge/card/june-leetcoding-challenge/543/week-5-june-29th-june-30th/3376/
 //Complexity =O(nm * nm) where n and m are the grid size
-public class WordSearchII {
+public class P212_WordSearchII {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new WordSearchII().run();
+		new P212_WordSearchII().run();
 	}
 
 	void run() throws Exception {

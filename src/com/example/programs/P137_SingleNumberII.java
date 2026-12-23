@@ -5,19 +5,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.InputMismatchException;
 
-//https://leetcode.com/explore/challenge/card/june-leetcoding-challenge/543/week-5-june-29th-june-30th/3375/
-//Complexity = O(mn)
-
-public class UniquePaths {
+public class P137_SingleNumberII {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new UniquePaths().run();
+		new P137_SingleNumberII().run();
 	}
 
 	void run() throws Exception {
@@ -32,21 +28,36 @@ public class UniquePaths {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			out.print(uniquePaths(7, 3));
+			out.println(singleNumber(new int[] { 2, 2, 3, 2 }));
 		}
 	}
 
-	public int uniquePaths(int m, int n) {
-		int[][] dp = new int[m][n];
-		for (int i = 0; i < m; i++) {
-			for (int j = 0; j < n; j++) {
-				if (i == 0 || j == 0)
-					dp[i][j] = 1;
-				else
-					dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
-			}
+	public int singleNumber(int[] nums) {
+		/*
+		 * Two sets to maintain the count the number has appeared one -> 1 time two -> 2
+		 * time three -> not in any set
+		 */
+		int ones = 0, twos = 0;
+		for (int i = 0; i < nums.length; i++) {
+			/*
+			 * IF one has a number already remove it, and it does not have that number
+			 * appeared previously and it is not there in 2 then add it in one.
+			 */
+			ones = (ones ^ nums[i]) & ~twos;
+			/*
+			 * IF two has a number already remove it, and it does not have that number
+			 * appeared previously and it is not there in 1 then add it in two.
+			 */
+			twos = (twos ^ nums[i]) & ~ones;
 		}
-		return dp[m - 1][n - 1];
+		/*
+		 * Dry run First Appearance : one will have two will not Second Appearance : one
+		 * will remove and two will add Third Appearance: one will not able to add as it
+		 * is there in two and two will remove because it was there.
+		 *
+		 * So one will have only which has occurred once and two will not have anything
+		 */
+		return ones;
 	}
 
 	private byte[] inbuf = new byte[1024];

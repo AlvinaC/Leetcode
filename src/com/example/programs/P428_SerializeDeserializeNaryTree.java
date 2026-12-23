@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-public class SerializeDeserializeNaryTree {
+public class P428_SerializeDeserializeNaryTree {
     class Node {
         char val;
         List<Node> children = new ArrayList<>();
@@ -15,7 +15,7 @@ public class SerializeDeserializeNaryTree {
     }
 
     static void main() {
-        SerializeDeserializeNaryTree obj = new SerializeDeserializeNaryTree();
+        P428_SerializeDeserializeNaryTree obj = new P428_SerializeDeserializeNaryTree();
         Node root = obj.createDummyTree();
         StringBuilder sb = new StringBuilder();
         obj.serialize(root,sb);

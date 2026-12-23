@@ -1,25 +1,20 @@
 package com.example.programs;
 
 import java.io.ByteArrayInputStream;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.Comparator;
 import java.util.InputMismatchException;
 
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/127/strings/883/
-
-//Complexity =O(n)
-
-public class ValidPalindrome {
+public class P1029_TwoCityScheduling {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new ValidPalindrome().run();
+		new P1029_TwoCityScheduling().run();
 	}
 
 	void run() throws Exception {
@@ -34,39 +29,29 @@ public class ValidPalindrome {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			boolean res = isPalindrome("ab2a");
-			out.println(res);
+			int[][] cost = new int[][] { { 259, 770 }, { 448, 54 }, { 926, 667 }, { 184, 139 }, { 840, 118 },
+					{ 577, 469 } };
+			int len = twoCitySchedCost(cost);
+			out.println(len);
 		}
 	}
 
-	public boolean isPalindrome(String s) {
-		int i = -1, j = s.length();
-		boolean res = true;
-		int count = 0;
-		s = s.toLowerCase();
-		if (s.isEmpty())
-			return res;
-		if (s.length() == 1)
-			return res;
-		while (i < j) {
-			do {
-				i++;
-			} while (i < j && !((s.charAt(i) >= 'a' && s.charAt(i) <= 'z'))
-					&& !(s.charAt(i) >= '0' && s.charAt(i) <= '9'));
-			do {
-				j--;
-			} while (i < j && !((s.charAt(j) >= 'a' && s.charAt(j) <= 'z'))
-					&& !(s.charAt(j) >= '0' && s.charAt(j) <= '9'));
-			if (i >= j) {
-				res = false;
-				break;
-			} else if (s.charAt(i) != s.charAt(j))
-				count++;
-
+	public int twoCitySchedCost(int[][] costs) {
+		Comparator<int[]> comparator = (a, b) -> Math.abs(b[0] - b[1]) - Math.abs(a[0] - a[1]);
+		Arrays.sort(costs, comparator);
+		int c1 = 0;
+		int c2 = 0;
+		int sum = 0;
+		for (int i = 0; i < costs.length; i++) {
+			if ((costs[i][0] <= costs[i][1] && c1 < costs.length/2) || c2 == costs.length/2) {
+				sum = sum + costs[i][0];
+				c1++;
+			} else {
+				sum = sum + costs[i][1];
+				c2++;
+			}
 		}
-		if (count == 0)
-			res = true;
-		return res;
+		return sum;
 	}
 
 	private byte[] inbuf = new byte[1024];

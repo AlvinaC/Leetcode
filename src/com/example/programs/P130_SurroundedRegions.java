@@ -5,18 +5,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.InputMismatchException;
 
-//Complexity = O(n^2)
-
-public class UniqueBinarySearchTrees {
+public class P130_SurroundedRegions {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new UniqueBinarySearchTrees().run();
+		new P130_SurroundedRegions().run();
 	}
 
 	void run() throws Exception {
@@ -31,26 +28,55 @@ public class UniqueBinarySearchTrees {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			out.print(numTrees(3));
+//			solve(new char[][] { { 'X', 'O', 'X', 'X', 'X', 'X' }, { 'X', 'O', 'X', 'X', 'O', 'X' },
+//					{ 'X', 'X', 'X', 'O', 'O', 'X' }, { 'O', 'X', 'X', 'X', 'X', 'X' },
+//					{ 'X', 'X', 'X', 'O', 'X', 'O' }, { 'O', 'O', 'X', 'O', 'O', 'O' } });
+			solve(new char[][] {});
 		}
 	}
 
-	public int numTrees(int n) {
-		// aim is to calculate G(n) -> catalan number
-		// G(n)=F(1,n)+F(2,n)+...+F(n,n)
-		// i.e F(1,n) -> with 1 as root how many BST?
-		// i.e F(2,n) -> with 2 as root how many BST?
-		// observation: F(i,n)=G(i-1)*G(n-i)
-
-		int[] dp = new int[n + 1];
-		dp[0] = 1;
-		dp[1] = 1;
-		for (int i = 2; i <= n; i++) {
-			for (int j = 1; j <= i; j++) {
-				dp[i] = dp[i] + (dp[i - j] * dp[j - 1]);
-			}
+	public void solve(char[][] board) {
+		if (board.length == 0)
+			return;
+		int m = board.length;
+		int n = board[0].length;
+		for (int i = 0; i < m; i++)
+			for (int j = 0; j < n; j++)
+				if (board[i][j] == 'O')
+					board[i][j] = '-';
+		for (int i = 0; i < m; i++)
+			if (board[i][0] == '-')
+				fill(board, i, 0, '-', 'O');
+		for (int i = 0; i < n; i++)
+			if (board[0][i] == '-')
+				fill(board, 0, i, '-', 'O');
+		for (int i = 0; i < n; i++)
+			if (board[m - 1][i] == '-')
+				fill(board, m - 1, i, '-', 'O');
+		for (int i = 0; i < m; i++)
+			if (board[i][n - 1] == '-')
+				fill(board, i, n - 1, '-', 'O');
+		for (int i = 0; i < m; i++)
+			for (int j = 0; j < n; j++)
+				if (board[i][j] == '-')
+					board[i][j] = 'X';
+		for (int i = 0; i < m; i++) {
+			for (int j = 0; j < n; j++)
+				out.print(board[i][j]);
+			out.println();
 		}
-		return dp[n];
+	}
+
+	public void fill(char[][] board, int x, int y, char old, char now) {
+		if (x < 0 || x >= board.length || y < 0 || y >= board[x].length)
+			return;
+		if (board[x][y] != old)
+			return;
+		board[x][y] = now;
+		fill(board, x + 1, y, old, now);
+		fill(board, x - 1, y, old, now);
+		fill(board, x, y + 1, old, now);
+		fill(board, x, y - 1, old, now);
 	}
 
 	private byte[] inbuf = new byte[1024];

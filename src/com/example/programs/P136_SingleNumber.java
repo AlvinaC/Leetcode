@@ -5,16 +5,22 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.InputMismatchException;
 
-public class SortColors {
+//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/549/
+//Complexity = O(n)
+//explanation= use xor
+//a xor 0 =a
+//a xor a= 0
+//a xor b xor a= b
+
+public class P136_SingleNumber {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new SortColors().run();
+		new P136_SingleNumber().run();
 	}
 
 	void run() throws Exception {
@@ -29,23 +35,19 @@ public class SortColors {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			sortColors(new int[] { 2, 0, 2, 1, 1, 0 });
+			int n = ni();
+			int[] a = na(n);
+			int len = singleNumber(a);
+			out.println(len);
 		}
 	}
 
-	public void sortColors(int[] nums) {
-		if (nums.length == 0)
-			return;
-		int[] colors = new int[3];
-		for (int i = 0; i < nums.length; i++)
-			colors[nums[i]]++;
-		int last = 0;
-		for (int i = 0; i < colors.length; i++) {
-			for (int j = last; j < last + colors[i]; j++) {
-				nums[j] = i;
-			}
-			last = last + colors[i];
+	public int singleNumber(int[] nums) {
+		int number = nums[0];
+		for (int i = 1; i < nums.length; i++) {
+			number = number ^ nums[i];
 		}
+		return number;
 	}
 
 	private byte[] inbuf = new byte[1024];

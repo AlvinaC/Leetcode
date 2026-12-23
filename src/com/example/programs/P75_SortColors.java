@@ -4,25 +4,16 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.InputMismatchException;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.PriorityQueue;
-import java.util.SortedSet;
-import java.util.Stack;
-import java.util.TreeSet;
 
-public class ReconstructItinerary {
+public class P75_SortColors {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new ReconstructItinerary().run();
+		new P75_SortColors().run();
 	}
 
 	void run() throws Exception {
@@ -37,42 +28,23 @@ public class ReconstructItinerary {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			ArrayList<List<String>> l = new ArrayList<List<String>>();
-			l.add(Arrays.asList("EZE", "AXA"));
-			l.add(Arrays.asList("TIA", "ANU"));
-			l.add(Arrays.asList("ANU", "JFK"));
-			l.add(Arrays.asList("JFK", "ANU"));
-			l.add(Arrays.asList("ANU", "EZE"));
-			l.add(Arrays.asList("TIA", "ANU"));
-			l.add(Arrays.asList("AXA", "TIA"));
-			l.add(Arrays.asList("TIA", "JFK"));
-			l.add(Arrays.asList("ANU", "TIA"));
-			l.add(Arrays.asList("JFK", "TIA"));
-			findItinerary(l);
+			sortColors(new int[] { 2, 0, 2, 1, 1, 0 });
 		}
 	}
 
-	public List<String> findItinerary(List<List<String>> tickets) {
-		ArrayList<String> list = new ArrayList<String>();
-		HashMap<String, PriorityQueue<String>> adjList = new HashMap<String, PriorityQueue<String>>();
-		for (List<String> l : tickets) {
-			adjList.putIfAbsent(l.get(0), new PriorityQueue<String>());
-			adjList.get(l.get(0)).add(l.get(1));
+	public void sortColors(int[] nums) {
+		if (nums.length == 0)
+			return;
+		int[] colors = new int[3];
+		for (int i = 0; i < nums.length; i++)
+			colors[nums[i]]++;
+		int last = 0;
+		for (int i = 0; i < colors.length; i++) {
+			for (int j = last; j < last + colors[i]; j++) {
+				nums[j] = i;
+			}
+			last = last + colors[i];
 		}
-		Stack<String> st = new Stack<String>();
-		st.push("JFK");
-		while (!st.isEmpty()) {
-			PriorityQueue<String> l = adjList.get(st.peek());
-			if (l != null) {
-				String item = l.poll();
-				if (item != null)
-					st.push(item);
-				else
-					list.add(0, st.pop());
-			} else
-				list.add(0, st.pop());
-		}
-		return list;
 	}
 
 	private byte[] inbuf = new byte[1024];

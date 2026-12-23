@@ -7,20 +7,13 @@ import java.io.PrintWriter;
 import java.util.Arrays;
 import java.util.InputMismatchException;
 
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/549/
-//Complexity = O(n)
-//explanation= use xor
-//a xor 0 =a
-//a xor a= 0
-//a xor b xor a= b
-
-public class SingleNumber {
+public class P35_SearchInsertPosition {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new SingleNumber().run();
+		new P35_SearchInsertPosition().run();
 	}
 
 	void run() throws Exception {
@@ -35,19 +28,37 @@ public class SingleNumber {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			int n = ni();
-			int[] a = na(n);
-			int len = singleNumber(a);
-			out.println(len);
+			// out.print(searchInsert(new int[] { 1, 3 }, 7));
+			out.print(hIndex(new int[] { 0, 1, 3, 4, 5, 8, 10, 13 }));
 		}
 	}
 
-	public int singleNumber(int[] nums) {
-		int number = nums[0];
-		for (int i = 1; i < nums.length; i++) {
-			number = number ^ nums[i];
+	public int hIndex(int[] citations) {
+		int low = 0;
+		int high = citations.length - 1;
+		while (low <= high) {
+			int mid = (low + high) / 2;
+			if (citations[mid] < (citations.length - mid))
+				low = mid + 1;
+			else
+				high = mid - 1;
 		}
-		return number;
+		return citations.length - low;
+	}
+
+	public int searchInsert(int[] nums, int target) {
+		int low = 0;
+		int high = nums.length - 1;
+		while (low <= high) {
+			int mid = (low + high) / 2;
+			if (nums[mid] == target)
+				return mid;
+			if (target < nums[mid])
+				high = mid - 1;
+			else
+				low = mid + 1;
+		}
+		return low;
 	}
 
 	private byte[] inbuf = new byte[1024];

@@ -8,17 +8,13 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.InputMismatchException;
 
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/546/
-
-//Complexity =O(n)
-
-public class TwoSum {
+public class P242_ValidAnagram {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new TwoSum().run();
+		new P242_ValidAnagram().run();
 	}
 
 	void run() throws Exception {
@@ -33,23 +29,36 @@ public class TwoSum {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			int n = ni();
-			int[] a = na(n);
-			int target = ni();
-			int[] res = twoSum(a, target);
-			out.print(res[0] + " " + res[1]);
+			String s = ns();
+			String t = ns();
+			boolean res = isAnagram(s, t);
+			out.println(res);
 		}
 	}
 
-	public int[] twoSum(int[] nums, int target) {
-		HashMap<Integer, Integer> map = new HashMap<Integer, Integer>();
-		for (int i = 0; i < nums.length; i++) {
-			int complement = target - nums[i];
-			if (map.containsKey(complement))
-				return new int[] { i, map.get(complement) };
-			map.put(nums[i], i);
+	public boolean isAnagram(String s, String t) {
+		HashMap<Character, Integer> map = new HashMap<Character, Integer>();
+		if (s.length() != t.length())
+			return false;
+		for (int i = 0; i < s.length(); i++) {
+			char a = s.charAt(i);
+			if (map.containsKey(a))
+				map.replace(a, map.get(a).intValue() + 1);
+			else
+				map.put(a, 1);
 		}
-		return new int[0];
+		for (int i = 0; i < t.length(); i++) {
+			char a = t.charAt(i);
+			if (map.containsKey(a)) {
+				map.replace(a, map.get(a).intValue() - 1);
+			} else
+				return false;
+		}
+		for (Integer b : map.values()) {
+			if (b != 0)
+				return false;
+		}
+		return true;
 	}
 
 	private byte[] inbuf = new byte[1024];

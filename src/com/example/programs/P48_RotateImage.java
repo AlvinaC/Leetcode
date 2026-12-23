@@ -5,22 +5,19 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.InputMismatchException;
-import java.util.Queue;
-import java.util.Stack;
 
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/127/strings/880/
+//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/770/
 
-//Complexity =O(log x to base 10). There are log x to base 10 digits in a number
+//Complexity= O(n/2)*O(n)=O(n^2)
 
-public class ReverseInteger {
+public class P48_RotateImage {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new ReverseInteger().run();
+		new P48_RotateImage().run();
 	}
 
 	void run() throws Exception {
@@ -36,26 +33,31 @@ public class ReverseInteger {
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
 			int n = ni();
-			reverse(n);
+			int m = ni();
+			int[][] a = new int[n][m];
+			for (int i = 0; i < n; i++)
+				a[i] = na(m);
+			rotate(a);
 		}
 	}
 
-	public int reverse(int x) {
-		int res = 0;
-		while (x != 0) {
-			int val = x % 10;
-			if (res > Integer.MAX_VALUE / 10 || (res == Integer.MAX_VALUE / 10 && val > 7)) {
-				res = 0;
-				break;
+	public void rotate(int[][] matrix) {
+		int n = matrix.length;
+		for (int c = 0; c < n / 2; c++) {
+			int l = n - 1 - c;
+			for (int i = 0; i < l - c; i++) {
+				int temp = matrix[c][c + i];
+				matrix[c][c + i] = matrix[l - i][c];
+				matrix[l - i][c] = matrix[l][l - i];
+				matrix[l][l - i] = matrix[c + i][l];
+				matrix[c + i][l] = temp;
 			}
-			if (res < Integer.MIN_VALUE / 10 || (res == Integer.MIN_VALUE / 10 && val < -8)) {
-				res = 0;
-				break;
-			}
-			res = val + res * 10;
-			x = x / 10;
 		}
-		return res;
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < n; j++)
+				out.print(matrix[i][j] + " ");
+			out.println();
+		}
 	}
 
 	private byte[] inbuf = new byte[1024];

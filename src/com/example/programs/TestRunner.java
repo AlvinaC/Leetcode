@@ -72,6 +72,7 @@ public class TestRunner {
         if (t == String.class) return s.replaceAll("^\"|\"$", "");
         if (t == int[].class) return ints(s);
         if (t == int[][].class) return ints2(s);
+        if (t == String[].class) return strings(s);
         if (t == List.class) {
             String inner = g.getTypeName();
             if (inner.contains("List<java.util.List<java.lang.Integer>>"))
@@ -94,6 +95,15 @@ public class TestRunner {
         if (s.isEmpty()) return new int[0][];
         return Arrays.stream(s.split("\\]\\s*,\\s*\\["))
                 .map(TestRunner::ints).toArray(int[][]::new);
+    }
+
+    static String[] strings(String s) {
+        s = s.trim();
+        s = s.substring(1, s.length() - 1).trim();            // drop outer [ ]
+        if (s.isEmpty()) return new String[0];
+        return Arrays.stream(s.split("\\s*,\\s*"))
+                .map(x -> x.replaceAll("^\"|\"$", ""))
+                .toArray(String[]::new);
     }
 
     // ---- turn any result into a comparable string

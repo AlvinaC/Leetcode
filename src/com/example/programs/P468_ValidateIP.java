@@ -5,16 +5,16 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.InputMismatchException;
+import java.util.regex.Pattern;
 
-public class SingleNumberII {
+public class P468_ValidateIP {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new SingleNumberII().run();
+		new P468_ValidateIP().run();
 	}
 
 	void run() throws Exception {
@@ -29,36 +29,16 @@ public class SingleNumberII {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			out.println(singleNumber(new int[] { 2, 2, 3, 2 }));
+			out.print(validIPAddress("256.256.256.256"));
 		}
 	}
 
-	public int singleNumber(int[] nums) {
-		/*
-		 * Two sets to maintain the count the number has appeared one -> 1 time two -> 2
-		 * time three -> not in any set
-		 */
-		int ones = 0, twos = 0;
-		for (int i = 0; i < nums.length; i++) {
-			/*
-			 * IF one has a number already remove it, and it does not have that number
-			 * appeared previously and it is not there in 2 then add it in one.
-			 */
-			ones = (ones ^ nums[i]) & ~twos;
-			/*
-			 * IF two has a number already remove it, and it does not have that number
-			 * appeared previously and it is not there in 1 then add it in two.
-			 */
-			twos = (twos ^ nums[i]) & ~ones;
-		}
-		/*
-		 * Dry run First Appearance : one will have two will not Second Appearance : one
-		 * will remove and two will add Third Appearance: one will not able to add as it
-		 * is there in two and two will remove because it was there.
-		 *
-		 * So one will have only which has occurred once and two will not have anything
-		 */
-		return ones;
+	public String validIPAddress(String IP) {
+		String ipv4Str = "([0-9]|1[0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])";
+		Pattern ipv4 = Pattern.compile("^(" + ipv4Str + "\\.){3}" + ipv4Str + "$");
+		String ipv6Str = "([0-9a-fA-F]{1,4})";
+		Pattern ipv6 = Pattern.compile("^(" + ipv6Str + "\\:){7}" + ipv6Str + "$");
+		return ipv4.matcher(IP).matches() ? "IPv4" : ipv6.matcher(IP).matches() ? "IPv6" : "Neither";
 	}
 
 	private byte[] inbuf = new byte[1024];

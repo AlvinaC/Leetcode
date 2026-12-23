@@ -1,21 +1,24 @@
 package com.example.programs;
 
 import java.io.ByteArrayInputStream;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.InputMismatchException;
-import java.util.regex.Pattern;
 
-public class ValidateIP {
+//https://leetcode.com/explore/interview/card/top-interview-questions-easy/127/strings/883/
+
+//Complexity =O(n)
+
+public class P125_ValidPalindrome {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new ValidateIP().run();
+		new P125_ValidPalindrome().run();
 	}
 
 	void run() throws Exception {
@@ -30,16 +33,39 @@ public class ValidateIP {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			out.print(validIPAddress("256.256.256.256"));
+			boolean res = isPalindrome("ab2a");
+			out.println(res);
 		}
 	}
 
-	public String validIPAddress(String IP) {
-		String ipv4Str = "([0-9]|1[0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])";
-		Pattern ipv4 = Pattern.compile("^(" + ipv4Str + "\\.){3}" + ipv4Str + "$");
-		String ipv6Str = "([0-9a-fA-F]{1,4})";
-		Pattern ipv6 = Pattern.compile("^(" + ipv6Str + "\\:){7}" + ipv6Str + "$");
-		return ipv4.matcher(IP).matches() ? "IPv4" : ipv6.matcher(IP).matches() ? "IPv6" : "Neither";
+	public boolean isPalindrome(String s) {
+		int i = -1, j = s.length();
+		boolean res = true;
+		int count = 0;
+		s = s.toLowerCase();
+		if (s.isEmpty())
+			return res;
+		if (s.length() == 1)
+			return res;
+		while (i < j) {
+			do {
+				i++;
+			} while (i < j && !((s.charAt(i) >= 'a' && s.charAt(i) <= 'z'))
+					&& !(s.charAt(i) >= '0' && s.charAt(i) <= '9'));
+			do {
+				j--;
+			} while (i < j && !((s.charAt(j) >= 'a' && s.charAt(j) <= 'z'))
+					&& !(s.charAt(j) >= '0' && s.charAt(j) <= '9'));
+			if (i >= j) {
+				res = false;
+				break;
+			} else if (s.charAt(i) != s.charAt(j))
+				count++;
+
+		}
+		if (count == 0)
+			res = true;
+		return res;
 	}
 
 	private byte[] inbuf = new byte[1024];

@@ -5,16 +5,18 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.InputMismatchException;
 
-public class ValidAnagram {
+//https://leetcode.com/explore/challenge/card/june-leetcoding-challenge/543/week-5-june-29th-june-30th/3375/
+//Complexity = O(mn)
+
+public class P62_UniquePaths {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new ValidAnagram().run();
+		new P62_UniquePaths().run();
 	}
 
 	void run() throws Exception {
@@ -29,36 +31,21 @@ public class ValidAnagram {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			String s = ns();
-			String t = ns();
-			boolean res = isAnagram(s, t);
-			out.println(res);
+			out.print(uniquePaths(7, 3));
 		}
 	}
 
-	public boolean isAnagram(String s, String t) {
-		HashMap<Character, Integer> map = new HashMap<Character, Integer>();
-		if (s.length() != t.length())
-			return false;
-		for (int i = 0; i < s.length(); i++) {
-			char a = s.charAt(i);
-			if (map.containsKey(a))
-				map.replace(a, map.get(a).intValue() + 1);
-			else
-				map.put(a, 1);
+	public int uniquePaths(int m, int n) {
+		int[][] dp = new int[m][n];
+		for (int i = 0; i < m; i++) {
+			for (int j = 0; j < n; j++) {
+				if (i == 0 || j == 0)
+					dp[i][j] = 1;
+				else
+					dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+			}
 		}
-		for (int i = 0; i < t.length(); i++) {
-			char a = t.charAt(i);
-			if (map.containsKey(a)) {
-				map.replace(a, map.get(a).intValue() - 1);
-			} else
-				return false;
-		}
-		for (Integer b : map.values()) {
-			if (b != 0)
-				return false;
-		}
-		return true;
+		return dp[m - 1][n - 1];
 	}
 
 	private byte[] inbuf = new byte[1024];

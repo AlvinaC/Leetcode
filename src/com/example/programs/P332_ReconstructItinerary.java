@@ -4,17 +4,21 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.InputMismatchException;
+import java.util.List;
+import java.util.PriorityQueue;
+import java.util.Stack;
 
-public class SearchInsertPosition {
+public class P332_ReconstructItinerary {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new SearchInsertPosition().run();
+		new P332_ReconstructItinerary().run();
 	}
 
 	void run() throws Exception {
@@ -29,37 +33,42 @@ public class SearchInsertPosition {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			// out.print(searchInsert(new int[] { 1, 3 }, 7));
-			out.print(hIndex(new int[] { 0, 1, 3, 4, 5, 8, 10, 13 }));
+			ArrayList<List<String>> l = new ArrayList<List<String>>();
+			l.add(Arrays.asList("EZE", "AXA"));
+			l.add(Arrays.asList("TIA", "ANU"));
+			l.add(Arrays.asList("ANU", "JFK"));
+			l.add(Arrays.asList("JFK", "ANU"));
+			l.add(Arrays.asList("ANU", "EZE"));
+			l.add(Arrays.asList("TIA", "ANU"));
+			l.add(Arrays.asList("AXA", "TIA"));
+			l.add(Arrays.asList("TIA", "JFK"));
+			l.add(Arrays.asList("ANU", "TIA"));
+			l.add(Arrays.asList("JFK", "TIA"));
+			findItinerary(l);
 		}
 	}
 
-	public int hIndex(int[] citations) {
-		int low = 0;
-		int high = citations.length - 1;
-		while (low <= high) {
-			int mid = (low + high) / 2;
-			if (citations[mid] < (citations.length - mid))
-				low = mid + 1;
-			else
-				high = mid - 1;
+	public List<String> findItinerary(List<List<String>> tickets) {
+		ArrayList<String> list = new ArrayList<String>();
+		HashMap<String, PriorityQueue<String>> adjList = new HashMap<String, PriorityQueue<String>>();
+		for (List<String> l : tickets) {
+			adjList.putIfAbsent(l.get(0), new PriorityQueue<String>());
+			adjList.get(l.get(0)).add(l.get(1));
 		}
-		return citations.length - low;
-	}
-
-	public int searchInsert(int[] nums, int target) {
-		int low = 0;
-		int high = nums.length - 1;
-		while (low <= high) {
-			int mid = (low + high) / 2;
-			if (nums[mid] == target)
-				return mid;
-			if (target < nums[mid])
-				high = mid - 1;
-			else
-				low = mid + 1;
+		Stack<String> st = new Stack<String>();
+		st.push("JFK");
+		while (!st.isEmpty()) {
+			PriorityQueue<String> l = adjList.get(st.peek());
+			if (l != null) {
+				String item = l.poll();
+				if (item != null)
+					st.push(item);
+				else
+					list.add(0, st.pop());
+			} else
+				list.add(0, st.pop());
 		}
-		return low;
+		return list;
 	}
 
 	private byte[] inbuf = new byte[1024];

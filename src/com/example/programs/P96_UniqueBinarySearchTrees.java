@@ -7,20 +7,15 @@ import java.io.PrintWriter;
 import java.util.Arrays;
 import java.util.InputMismatchException;
 
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/646/
+//Complexity = O(n^2)
 
-//Complexity= O(n)+O(k)+O(n-k)=O(n)
-//O(n)= reverse whole array
-//O(k)= reverse first k elements
-//O(n-k)= reverse the rest of the elements
-
-public class RotateArray {
+public class P96_UniqueBinarySearchTrees {
 	InputStream is;
 	PrintWriter out;
 	String INPUT = "";
 
 	public static void main(String[] args) throws Exception {
-		new RotateArray().run();
+		new P96_UniqueBinarySearchTrees().run();
 	}
 
 	void run() throws Exception {
@@ -35,30 +30,26 @@ public class RotateArray {
 
 	void solve() {
 		for (int T = ni(); T > 0; T--) {
-			int n = ni();
-			int[] a = na(n);
-			int k = ni();
-			rotate(a, k);
+			out.print(numTrees(3));
 		}
 	}
 
-	public void rotate(int[] nums, int k) {
-		k = k % nums.length;
-		for (int i = 0, j = nums.length - 1; i < j; i++, j--) {
-			int temp = nums[i];
-			nums[i] = nums[j];
-			nums[j] = temp;
+	public int numTrees(int n) {
+		// aim is to calculate G(n) -> catalan number
+		// G(n)=F(1,n)+F(2,n)+...+F(n,n)
+		// i.e F(1,n) -> with 1 as root how many BST?
+		// i.e F(2,n) -> with 2 as root how many BST?
+		// observation: F(i,n)=G(i-1)*G(n-i)
+
+		int[] dp = new int[n + 1];
+		dp[0] = 1;
+		dp[1] = 1;
+		for (int i = 2; i <= n; i++) {
+			for (int j = 1; j <= i; j++) {
+				dp[i] = dp[i] + (dp[i - j] * dp[j - 1]);
+			}
 		}
-		for (int i = 0, j = k - 1; i < j; i++, j--) {
-			int temp = nums[i];
-			nums[i] = nums[j];
-			nums[j] = temp;
-		}
-		for (int i = k, j = nums.length - 1; i < j; i++, j--) {
-			int temp = nums[i];
-			nums[i] = nums[j];
-			nums[j] = temp;
-		}
+		return dp[n];
 	}
 
 	private byte[] inbuf = new byte[1024];
