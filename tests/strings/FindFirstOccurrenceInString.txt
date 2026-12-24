@@ -1,0 +1,79 @@
+# example 1
+"sadbutsad"
+"sad"
+0
+
+# example 2
+"leetcode"
+"leeto"
+-1
+
+# single matching character
+"a"
+"a"
+0
+
+# single character, no match
+"a"
+"b"
+-1
+
+# match at the end
+"abc"
+"c"
+2
+
+# match in the middle
+"hello"
+"ll"
+2
+
+# needle longer than haystack
+"abc"
+"abcd"
+-1
+
+# needle longer, shares a prefix
+"aaa"
+"aaaa"
+-1
+
+# first of several matches
+"abab"
+"ab"
+0
+
+# match after a partial overlap
+"ababab"
+"bab"
+1
+
+# repeated prefix before the match
+"aaab"
+"aab"
+1
+
+# long partial match, then the real one
+"abcabcabd"
+"abcabd"
+3
+
+# repeated letters, match at the end
+"zzzzzy"
+"zy"
+4
+
+# no character in common
+"aaaaa"
+"bba"
+-1
+
+# repeated letters inside a longer word
+"mississippi"
+"issip"
+4
+
+# near miss at the last character
+"mississippi"
+"issipi"
+-1
