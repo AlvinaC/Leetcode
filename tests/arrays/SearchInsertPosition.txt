@@ -1,0 +1,94 @@
+# example 1: target found
+[1,3,5,6]
+5
+2
+
+# example 2: insert in the middle
+[1,3,5,6]
+2
+1
+
+# example 3: insert at the end
+[1,3,5,6]
+7
+4
+
+# insert at the start
+[1,3,5,6]
+0
+0
+
+# single element, found
+[1]
+1
+0
+
+# single element, target smaller
+[1]
+0
+0
+
+# single element, target larger
+[1]
+2
+1
+
+# two elements, insert between
+[1,3]
+2
+1
+
+# two elements, found at the end
+[1,3]
+3
+1
+
+# two elements, insert at the end
+[1,3]
+4
+2
+
+# negative values, found
+[-10,-5,0,5,10]
+-5
+1
+
+# negative values, insert between two negatives
+[-10,-5,0,5,10]
+-7
+1
+
+# below the smallest
+[-10,-5,0,5,10]
+-11
+0
+
+# above the largest
+[-10,-5,0,5,10]
+11
+5
+
+# insert between the last two
+[-10,-5,0,5,10]
+6
+4
+
+# even-length array, found
+[2,4,6,8,10,12]
+8
+3
+
+# even-length array, insert between
+[2,4,6,8,10,12]
+9
+4
+
+# extreme values, target in between
+[-10000,10000]
+0
+1
+
+# extreme values, target at the upper bound
+[-10000,10000]
+10000
+1
