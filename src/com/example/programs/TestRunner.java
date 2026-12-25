@@ -73,6 +73,7 @@ public class TestRunner {
         if (t == int[].class) return ints(s);
         if (t == int[][].class) return ints2(s);
         if (t == String[].class) return strings(s);
+        if (t == Node.class) return NaryUtils.build(s);
         if (t == List.class) {
             String inner = g.getTypeName();
             if (inner.contains("List<java.util.List<java.lang.Integer>>"))
@@ -111,6 +112,7 @@ public class TestRunner {
         if (o instanceof TreeNode || o == null) return TreeUtils.serialize((TreeNode) o);
         if (o instanceof int[]) return Arrays.toString((int[]) o);
         if (o instanceof int[][]) return Arrays.deepToString((int[][]) o);
+        if (o instanceof Node) return NaryUtils.serialize((Node) o);
         if (sortInner && o instanceof List) {
             List<List<Integer>> copy = new ArrayList<>();
             for (Object x : (List<?>) o) {

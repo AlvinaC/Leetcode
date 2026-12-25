@@ -1,0 +1,29 @@
+# example 1
+[1,null,3,2,4,null,5,6]
+
+# example 2
+[1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
+
+# empty tree
+[]
+
+# single node
+[1]
+
+# one child
+[1,null,2]
+
+# chain
+[1,null,2,null,3,null,4]
+
+# one node with many children
+[1,null,2,3,4,5,6,7]
+
+# some children have no children of their own
+[1,null,2,3,4,null,null,null,5]
+
+# repeated values
+[5,null,5,5,null,5,5]
+
+# smallest and largest values
+[0,null,10000,0]
