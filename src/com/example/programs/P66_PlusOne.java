@@ -1,191 +1,32 @@
 package com.example.programs;
-
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.PrintWriter;
-import java.util.Arrays;
-import java.util.InputMismatchException;
-
-//https://leetcode.com/explore/interview/card/top-interview-questions-easy/92/array/559/
-//complexity = O(n)
+/**
+ * 66. Plus One (Easy)
+ * https://leetcode.com/problems/plus-one/
+ *
+ * A large integer is stored as an array of digits, most significant first.
+ * Add one to it and return the resulting digits.
+ *
+ * Approach: walk from the last digit; a digit below 9 is incremented and we
+ * are done, a 9 becomes 0 and the carry moves left. If every digit was 9,
+ * the result is a 1 followed by zeros, one digit longer.
+ * Time: O(n)   Space: O(1), or O(n) when the length grows
+ */
 
 public class P66_PlusOne {
-	InputStream is;
-	PrintWriter out;
-	String INPUT = "";
+	public int[] plusOne(int[] digits) {
+		for (int i = digits.length - 1; i >= 0; i--) {
+			if (digits[i] < 9) {
+				digits[i]++;
+				return digits;
+			}
+			digits[i] = 0;
+		}
+		int[] result = new int[digits.length + 1];
+		result[0] = 1;
+		return result;
+	}
 
 	public static void main(String[] args) throws Exception {
-		new P66_PlusOne().run();
-	}
-
-	void run() throws Exception {
-		is = INPUT.isEmpty() ? System.in : new ByteArrayInputStream(INPUT.getBytes());
-		out = new PrintWriter(System.out);
-		long s = System.currentTimeMillis();
-		solve();
-		out.flush();
-		if (!INPUT.isEmpty())
-			tr(System.currentTimeMillis() - s + "ms");
-	}
-
-	void solve() {
-		for (int T = ni(); T > 0; T--) {
-			int n = ni();
-			int[] a = na(n);
-			plusOne(a);
-		}
-	}
-
-	public int[] plusOne(int[] digits) {
-		int carry = 0;
-		int i = digits.length - 1;
-
-		do {
-			if (digits[i] + 1 == 10) {
-				carry = 1;
-				digits[i] = 0;
-				i--;
-			} else {
-				carry = 0;
-				digits[i] = digits[i] + 1;
-			}
-		} while (carry == 1 && i >= 0);
-		if (carry == 1) {
-			int b[] = new int[digits.length + 1];
-			b[0] = 1;
-			System.arraycopy(digits, 0, b, 1, digits.length);
-			for (int j = 0; j < b.length; j++)
-				out.print(b[j]);
-			return b;
-		}
-		for (int j = 0; j < digits.length; j++)
-			out.print(digits[j]);
-		return digits;
-	}
-
-	private byte[] inbuf = new byte[1024];
-	public int lenbuf = 0, ptrbuf = 0;
-
-	private int readByte() {
-		if (lenbuf == -1)
-			throw new InputMismatchException();
-		if (ptrbuf >= lenbuf) {
-			ptrbuf = 0;
-			try {
-				lenbuf = is.read(inbuf);
-			} catch (IOException e) {
-				throw new InputMismatchException();
-			}
-			if (lenbuf <= 0)
-				return -1;
-		}
-		return inbuf[ptrbuf++];
-	}
-
-	private boolean isSpaceChar(int c) {
-		return !(c >= 33 && c <= 126);
-	}
-
-	private int skip() {
-		int b;
-		while ((b = readByte()) != -1 && isSpaceChar(b))
-			;
-		return b;
-	}
-
-	private double nd() {
-		return Double.parseDouble(ns());
-	}
-
-	private char nc() {
-		return (char) skip();
-	}
-
-	private String ns() {
-		int b = skip();
-		StringBuilder sb = new StringBuilder();
-		while (!(isSpaceChar(b))) { // when nextLine, (isSpaceChar(b) && b != ' ')
-			sb.appendCodePoint(b);
-			b = readByte();
-		}
-		return sb.toString();
-	}
-
-	private char[] ns(int n) {
-		char[] buf = new char[n];
-		int b = skip(), p = 0;
-		while (p < n && !(isSpaceChar(b))) {
-			buf[p++] = (char) b;
-			b = readByte();
-		}
-		return n == p ? buf : Arrays.copyOf(buf, p);
-	}
-
-	private char[][] nm(int n, int m) {
-		char[][] map = new char[n][];
-		for (int i = 0; i < n; i++)
-			map[i] = ns(m);
-		return map;
-	}
-
-	private int[] na(int n) {
-		int[] a = new int[n];
-		for (int i = 0; i < n; i++)
-			a[i] = ni();
-		return a;
-	}
-
-	private long[] nl(int n) {
-		long[] a = new long[n];
-		for (int i = 0; i < n; i++)
-			a[i] = nl();
-		return a;
-	}
-
-	private int ni() {
-		int num = 0, b;
-		boolean minus = false;
-		while ((b = readByte()) != -1 && !((b >= '0' && b <= '9') || b == '-'))
-			;
-		if (b == '-') {
-			minus = true;
-			b = readByte();
-		}
-
-		while (true) {
-			if (b >= '0' && b <= '9') {
-				num = num * 10 + (b - '0');
-			} else {
-				return minus ? -num : num;
-			}
-			b = readByte();
-		}
-	}
-
-	private long nl() {
-		long num = 0;
-		int b;
-		boolean minus = false;
-		while ((b = readByte()) != -1 && !((b >= '0' && b <= '9') || b == '-'))
-			;
-		if (b == '-') {
-			minus = true;
-			b = readByte();
-		}
-
-		while (true) {
-			if (b >= '0' && b <= '9') {
-				num = num * 10 + (b - '0');
-			} else {
-				return minus ? -num : num;
-			}
-			b = readByte();
-		}
-	}
-
-	private void tr(Object... o) {
-		if (INPUT.length() > 0)
-			System.out.println(Arrays.deepToString(o));
+		TestRunner.run(P66_PlusOne.class, "tests/arrays/PlusOne.txt");
 	}
 }
