@@ -1,0 +1,29 @@
+# example 1
+[1,null,3,2,4,null,5,6]
+
+# example 2
+[1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
+
+# single node
+[1]
+
+# root with one child
+[1,null,2]
+
+# root value larger than its child
+[2,null,1]
+
+# chain, root is neither smallest nor largest
+[3,null,1,null,2]
+
+# root with several children
+[4,null,1,2,3,5]
+
+# root has the largest value
+[9,null,1,2,3,4,5,6,7,8]
+
+# root value is zero
+[0,null,5,3]
+
+# unbalanced, two levels below the root
+[7,null,3,8,null,5,null,1]
