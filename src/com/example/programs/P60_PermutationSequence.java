@@ -1,179 +1,44 @@
 package com.example.programs;
 
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.InputMismatchException;
+import java.util.List;
 
+/**
+ * 60. Permutation Sequence (Hard)
+ * https://leetcode.com/problems/permutation-sequence/
+ *
+ * The set [1..n] has n! permutations. Listed in lexicographic order,
+ * return the k-th one as a string.
+ *
+ * Approach: factorial number system. Each digit is chosen by dividing the
+ * remaining (zero-based) k by the number of permutations of the remaining
+ * positions, then removing that digit from the list of unused ones.
+ * Time: O(n^2)   Space: O(n)
+ */
 public class P60_PermutationSequence {
-	InputStream is;
-	PrintWriter out;
-	String INPUT = "";
-
-	public static void main(String[] args) throws Exception {
-		new P60_PermutationSequence().run();
-	}
-
-	void run() throws Exception {
-		is = INPUT.isEmpty() ? System.in : new ByteArrayInputStream(INPUT.getBytes());
-		out = new PrintWriter(System.out);
-		long s = System.currentTimeMillis();
-		solve();
-		out.flush();
-		if (!INPUT.isEmpty())
-			tr(System.currentTimeMillis() - s + "ms");
-	}
-
-	void solve() {
-		for (int T = ni(); T > 0; T--) {
-			out.print(getPermutation(3, 5));
-		}
-	}
-
 	public String getPermutation(int n, int k) {
-		ArrayList<Integer> list = new ArrayList<Integer>();
-		for (int i = 1; i <= n; i++)
-			list.add(i);
-		int[] fact = new int[n + 1];
+		int[] fact = new int[n];            // fact[i] = i!
 		fact[0] = 1;
-		for (int i = 1; i <= n; i++)
+		for (int i = 1; i < n; i++) {
 			fact[i] = fact[i - 1] * i;
-		k = k - 1;
-		StringBuilder ans = new StringBuilder();
-		for (int i = n; i > 0; i--) {
-			int index = k / fact[i - 1];
-			ans.append(list.get(index));
-			list.remove(index);
-			k = k % fact[i - 1];
 		}
-		return ans.toString();
-	}
 
-	private byte[] inbuf = new byte[1024];
-	public int lenbuf = 0, ptrbuf = 0;
-
-	private int readByte() {
-		if (lenbuf == -1)
-			throw new InputMismatchException();
-		if (ptrbuf >= lenbuf) {
-			ptrbuf = 0;
-			try {
-				lenbuf = is.read(inbuf);
-			} catch (IOException e) {
-				throw new InputMismatchException();
-			}
-			if (lenbuf <= 0)
-				return -1;
+		List<Integer> digits = new ArrayList<>();
+		for (int d = 1; d <= n; d++) {
+			digits.add(d);
 		}
-		return inbuf[ptrbuf++];
-	}
 
-	private boolean isSpaceChar(int c) {
-		return !(c >= 33 && c <= 126);
-	}
-
-	private int skip() {
-		int b;
-		while ((b = readByte()) != -1 && isSpaceChar(b))
-			;
-		return b;
-	}
-
-	private double nd() {
-		return Double.parseDouble(ns());
-	}
-
-	private char nc() {
-		return (char) skip();
-	}
-
-	private String ns() {
-		int b = skip();
+		k--;                                 // zero-based rank
 		StringBuilder sb = new StringBuilder();
-		while (!(isSpaceChar(b))) { // when nextLine, (isSpaceChar(b) && b != ' ')
-			sb.appendCodePoint(b);
-			b = readByte();
+		for (int i = n - 1; i >= 0; i--) {
+			int idx = k / fact[i];
+			sb.append(digits.remove(idx));
+			k %= fact[i];
 		}
 		return sb.toString();
 	}
 
-	private char[] ns(int n) {
-		char[] buf = new char[n];
-		int b = skip(), p = 0;
-		while (p < n && !(isSpaceChar(b))) {
-			buf[p++] = (char) b;
-			b = readByte();
-		}
-		return n == p ? buf : Arrays.copyOf(buf, p);
-	}
-
-	private char[][] nm(int n, int m) {
-		char[][] map = new char[n][];
-		for (int i = 0; i < n; i++)
-			map[i] = ns(m);
-		return map;
-	}
-
-	private int[] na(int n) {
-		int[] a = new int[n];
-		for (int i = 0; i < n; i++)
-			a[i] = ni();
-		return a;
-	}
-
-	private long[] nl(int n) {
-		long[] a = new long[n];
-		for (int i = 0; i < n; i++)
-			a[i] = nl();
-		return a;
-	}
-
-	private int ni() {
-		int num = 0, b;
-		boolean minus = false;
-		while ((b = readByte()) != -1 && !((b >= '0' && b <= '9') || b == '-'))
-			;
-		if (b == '-') {
-			minus = true;
-			b = readByte();
-		}
-
-		while (true) {
-			if (b >= '0' && b <= '9') {
-				num = num * 10 + (b - '0');
-			} else {
-				return minus ? -num : num;
-			}
-			b = readByte();
-		}
-	}
-
-	private long nl() {
-		long num = 0;
-		int b;
-		boolean minus = false;
-		while ((b = readByte()) != -1 && !((b >= '0' && b <= '9') || b == '-'))
-			;
-		if (b == '-') {
-			minus = true;
-			b = readByte();
-		}
-
-		while (true) {
-			if (b >= '0' && b <= '9') {
-				num = num * 10 + (b - '0');
-			} else {
-				return minus ? -num : num;
-			}
-			b = readByte();
-		}
-	}
-
-	private void tr(Object... o) {
-		if (INPUT.length() > 0)
-			System.out.println(Arrays.deepToString(o));
+	public static void main(String[] args) throws Exception {
+		TestRunner.run(P60_PermutationSequence.class, "tests/math/PermutationSequence.txt");
 	}
 }
