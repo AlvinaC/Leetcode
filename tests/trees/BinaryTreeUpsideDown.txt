@@ -1,0 +1,43 @@
+# example 1
+[1,2,3,4,5]
+[4,5,2,null,null,3,1]
+
+# example 2: empty tree
+[]
+[]
+
+# example 3: single node
+[1]
+[1]
+
+# root with two leaf children
+[1,2,3]
+[2,3,1]
+
+# root with only a left child
+[1,2]
+[2,null,1]
+
+# left chain of three
+[1,2,null,3]
+[3,null,2,null,1]
+
+# different values
+[10,5,8]
+[5,8,10]
+
+# left child has two leaf children, right child is a leaf
+[10,9,8,7,6]
+[7,6,9,null,null,8,10]
+
+# deepest left node has no sibling
+[1,2,3,4,5,null,null,6]
+[6,null,4,5,2,null,null,3,1]
+
+# three levels with siblings
+[1,2,3,4,5,null,null,6,7]
+[6,7,4,null,null,5,2,null,null,3,1]
+
+# four levels with siblings
+[1,2,3,4,5,null,null,6,7,null,null,8,9]
+[8,9,6,null,null,7,4,null,null,5,2,null,null,3,1]
