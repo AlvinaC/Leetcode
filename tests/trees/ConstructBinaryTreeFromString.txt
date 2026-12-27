@@ -1,0 +1,79 @@
+# example 1
+"4(2(3)(1))(6(5))"
+[4,2,6,3,1,5]
+
+# example 2
+"4(2(3)(1))(6(5)(7))"
+[4,2,6,3,1,5,7]
+
+# example 3: negative root
+"-4(2(3)(1))(6(5)(7))"
+[-4,2,6,3,1,5,7]
+
+# empty string
+""
+[]
+
+# single node
+"1"
+[1]
+
+# single node, zero
+"0"
+[0]
+
+# single node, negative
+"-1"
+[-1]
+
+# only a left child
+"1(2)"
+[1,2]
+
+# two children
+"1(2)(3)"
+[1,2,3]
+
+# left chain of three
+"1(2(3))"
+[1,2,null,3]
+
+# left chain of four
+"1(2(3(4)))"
+[1,2,null,3,null,4]
+
+# multi-digit values
+"10(20)(30)"
+[10,20,30]
+
+# longer multi-digit values
+"123(456)(789)"
+[123,456,789]
+
+# all negative
+"-1(-2)(-3)"
+[-1,-2,-3]
+
+# complete tree of seven
+"1(2(4)(5))(3(6)(7))"
+[1,2,3,4,5,6,7]
+
+# left leaf, right subtree with two children
+"1(2)(3(4)(5))"
+[1,2,3,null,null,4,5]
+
+# left subtree with two children, right leaf
+"1(2(3)(4))(5)"
+[1,2,5,3,4]
+
+# right side two levels deep
+"1(2)(3(4)(5(6)(7)))"
+[1,2,3,null,null,4,5,null,null,6,7]
+
+# negative values at different levels
+"5(-3)(-8(-1))"
+[5,-3,-8,null,null,-1]
+
+# deeper left side with a right child below
+"1(2(3(4)(5))(6))(7)"
+[1,2,7,3,6,null,null,4,5]
