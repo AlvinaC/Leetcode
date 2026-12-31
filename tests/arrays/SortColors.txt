@@ -1,0 +1,79 @@
+# example 1
+[2,0,2,1,1,0]
+[0,0,1,1,2,2]
+
+# example 2
+[2,0,1]
+[0,1,2]
+
+# single zero
+[0]
+[0]
+
+# single one
+[1]
+[1]
+
+# single two
+[2]
+[2]
+
+# two elements, one and zero
+[1,0]
+[0,1]
+
+# two elements, two and one
+[2,1]
+[1,2]
+
+# two elements, two and zero
+[2,0]
+[0,2]
+
+# all zeros
+[0,0,0]
+[0,0,0]
+
+# all ones
+[1,1,1]
+[1,1,1]
+
+# all twos
+[2,2,2]
+[2,2,2]
+
+# already sorted
+[0,1,2]
+[0,1,2]
+
+# reverse order
+[2,1,0]
+[0,1,2]
+
+# one in front
+[1,2,0]
+[0,1,2]
+
+# no ones
+[0,2,0,2,0,2]
+[0,0,0,2,2,2]
+
+# no zeros
+[1,2,1,2,1,2]
+[1,1,1,2,2,2]
+
+# blocks in reverse
+[2,2,1,1,0,0]
+[0,0,1,1,2,2]
+
+# reverse with uneven counts
+[2,2,2,1,1,0]
+[0,1,1,2,2,2]
+
+# repeating pattern
+[0,1,2,0,1,2,0,1,2]
+[0,0,0,1,1,1,2,2,2]
+
+# mixed order, uneven counts
+[1,0,2,1,0,2,1,0,2,1]
+[0,0,0,1,1,1,1,2,2,2]
