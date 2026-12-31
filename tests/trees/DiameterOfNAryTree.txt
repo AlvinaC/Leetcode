@@ -1,0 +1,55 @@
+# example 1
+[1,null,3,2,4,null,5,6]
+3
+
+# example 2
+[1,null,2,null,3,4,null,5,null,6]
+4
+
+# example 3
+[1,null,2,3,4,5,null,null,6,7,null,8,null,9,10,null,null,11,null,12,null,13,null,null,14]
+7
+
+# single node
+[1]
+0
+
+# single node, zero value
+[0]
+0
+
+# one child
+[1,null,2]
+1
+
+# two children
+[1,null,2,3]
+2
+
+# chain of four
+[1,null,2,null,3,null,4]
+3
+
+# star
+[1,null,2,3,4,5,6]
+2
+
+# longest path does not pass through the root
+[1,null,2,null,3,4,5,null,6,null,7]
+4
+
+# two equally deep branches under the root
+[1,null,2,3,null,4,null,5,null,6,null,7]
+6
+
+# long chain under one child, a leaf under the other
+[1,null,2,3,null,4,null,null,5,null,6]
+5
+
+# many leaves at the bottom of a chain
+[1,null,2,null,3,null,4,5,6,7]
+3
+
+# repeated values
+[5,null,5,5,null,5,5]
+3
